@@ -1,0 +1,9 @@
+# Dipendenze del Convertitore in Markdown.
+# Installazione: vedi Installa.bat  (pip install -r requirements.txt)
+
+# Libreria Microsoft MarkItDown, con i converter per i documenti d'ufficio:
+# pdf, docx, pptx, xlsx, xls, outlook (tutto locale, niente cloud).
+markitdown[pdf,docx,pptx,xlsx,xls,outlook]==0.1.6
+
+# Drag & drop dei file nella finestra.
+tkinterdnd2>=0.4

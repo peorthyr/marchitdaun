@@ -1,0 +1,27 @@
+# Ambiente Python (ricreato da Installa.bat su ogni PC, non va in git)
+.venv/
+venv/
+
+# Cache Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Build dell'eseguibile (PyInstaller) e installer
+build/
+dist/
+*.spec
+installer/Output/
+
+# File di output di prova
+*.md.bak
+/test_output/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
