@@ -55,6 +55,13 @@ class App:
         self._build_ui()
         self.root.after(100, self._drain_events)
 
+        # Auto-test: se la variabile d'ambiente e' impostata, la finestra si
+        # chiude da sola. Serve per verificare che l'app (anche compilata in
+        # .exe) si avvii senza errori, senza intervento manuale.
+        import os
+        if os.environ.get("MARCHITDAUN_SELFTEST"):
+            self.root.after(1500, self.root.destroy)
+
     # ---------------------------------------------------------------- UI
     def _build_ui(self) -> None:
         pad = {"padx": 10, "pady": 6}
@@ -268,6 +275,20 @@ class App:
 
 
 def main() -> None:
+    # Auto-test di conversione (per verificare il build .exe end-to-end):
+    # se impostata, converte il file indicato, scrive l'esito in un .txt e esce.
+    import os
+    test_in = os.environ.get("MARCHITDAUN_SELFTEST_CONVERT")
+    if test_in:
+        from converter import DocumentConverter
+        out_dir = os.environ.get("MARCHITDAUN_SELFTEST_OUT") or os.path.dirname(test_in)
+        res = DocumentConverter().convert_file(test_in, out_dir)
+        with open(os.path.join(out_dir, "_selftest_result.txt"), "w", encoding="utf-8") as f:
+            f.write(res.status_line + "\n")
+            if res.ok and res.output:
+                f.write(res.output.read_text(encoding="utf-8")[:200])
+        return
+
     App().run()
 
 

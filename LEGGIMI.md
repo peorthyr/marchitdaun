@@ -61,6 +61,20 @@ marchitdaun/
 
 ---
 
+## Per chi sviluppa: creare l'installer (.exe)
+
+Esiste un installer Windows (`setup.exe`, ~61 MB) che installa l'app senza
+bisogno di Python sul PC del collega. Per ricostruirlo:
+
+1. `Installa.bat`  → crea l'ambiente
+2. `.venv\Scripts\python.exe -m pip install pyinstaller`
+3. `build_exe.bat`  → crea l'app in `dist\ConvertitoreMarkdown\`
+4. `winget install JRSoftware.InnoSetup`  (una volta)
+5. `build_installer.bat`  → crea `installer\Output\ConvertitoreMarkdown-Setup-*.exe`
+
+Per i colleghi è sufficiente questo `setup.exe`: doppio click, installa, e l'app
+compare nel menu Start. Nessuna installazione di Python richiesta.
+
 ## Sviluppi futuri (già predisposti)
 
 Il codice è organizzato per poter aggiungere in seguito, senza riscrivere:

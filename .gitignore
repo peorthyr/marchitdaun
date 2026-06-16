@@ -10,8 +10,10 @@ __pycache__/
 # Build dell'eseguibile (PyInstaller) e installer
 build/
 dist/
-*.spec
 installer/Output/
+# Spec auto-generati da PyInstaller (il nostro marchitdaun.spec va tenuto)
+*.spec
+!marchitdaun.spec
 
 # File di output di prova
 *.md.bak
